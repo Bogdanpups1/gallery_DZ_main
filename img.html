@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Merriweather:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <title>Цитати великих людей</title>
+    <style>
+        .blockForPeople {
+            display: flex;
+            flex-direction: column;
+            width: 800px;
+            background-color: #f8f5f0;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+            align-items: center;
+            border: 1px solid #d4c9b9;
+            border-radius: 10px;
+            margin-top: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        .photo {
+            width: 500px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .name {
+            font-family: "Playfair Display", serif;
+            font-weight: 700;
+            font-size: 36px;
+            color: #2c5530;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            font-family: "Merriweather", serif;
+            font-weight: 400;
+            font-size: 24px;
+            color: #5a4a42;
+            line-height: 1.5;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .buttons {
+            width: 1100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            justify-content: space-between;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 80px;
+            position: absolute;
+            top: 50%;
+        }
+
+        a {
+            text-decoration: none;
+            color: #7e8d85;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #2c5530;
+        }
+
+        .mainText {
+            text-align: center;
+            font-family: "Playfair Display", serif;
+            font-weight: 700;
+            color: #f8f5f0;
+            font-size: 40px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .mainBlock {
+            background-color: #3c6e47;
+            width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 16px;
+            padding: 5px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            background-color: #7e8d85;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mainBlock">
+        <h1 class="mainText">Цитати великих людей</h1>
+    </div>
+    <div class="blockForPeople">
+        <h2 class="name">Альберт Енштейн</h2>
+        <img src="./images/albert_enhtein.jpg" alt="famousPerson" class="photo" name="picture">
+        <p class="description">"Життя — як керування велосипедом. Щоб зберегти рівновагу, ти маєш рухатися".</p>
+
+        <div class="buttons">
+            <a href="#" id="previous">⬅</a>
+            <a href="#" id="next">⮕</a>
+        </div>
+    </div>
+
+    <script>
+        var people = new Array("images/albert_enhtein.jpg", "images/Tesla.jpg",
+            "images/opengamer.jpg", "images/Immanuel_Kant.jpg", "images/leonardo.jpg");
+        var names = new Array("Альберт Енштейн", 
+                              "Нікола Тесла", 
+                              "Роберт Оппенгеймер", 
+                              "Іммануіл Кант", 
+                              "Леонардо да Вінчі")
+        var words = new Array("Життя — як керування велосипедом. Щоб зберегти рівновагу, ти маєш рухатися.",
+                              "«Сучасні вчені мислять глибоко замість того, щоб мислити ясно. Щоб мислити ясно, потрібно мати здоровий глузд, а мислити глибоко можна і будучи абсолютно божевільним.", 
+                              "«Оптимист думает, что это лучший из существующих миров. Пессимист боится, что это правда.",
+                              "«Ми не багаті на те, що маємо, а на те, без чого ми можемо обійтися.", 
+                              "„Ніщо так не зміцнює авторитет, як мовчання."
+        )
+        var currentImage = 0;
+        var currentName = 0;
+        var currentWords = 0;
+
+        let prev = document.querySelector("#previous")
+        let nxt = document.querySelector("#next")
+
+        let n = document.querySelector(".name")
+        let w = document.querySelector(".description")
+
+        prev.addEventListener("click", function () {
+            if (currentImage == 0) {
+                currentImage = people.length - 1;
+
+            }
+            else {
+                currentImage--;
+            }
+
+            if (currentName == 0) {
+                currentName = names.length - 1;
+
+            }
+            else {
+                currentName--;
+            }
+
+            if (currentWords == 0) {
+                currentWords = words.length - 1;
+
+            }
+            else {
+                currentWords--;
+            }
+            n.textContent = names[currentName];
+            w.textContent = words[currentWords];
+            document.images["picture"].src = people[currentImage];
+            return false;
+        })
+
+        nxt.addEventListener("click", function () {
+            currentImage++;
+            if (currentImage == people.length)
+                currentImage = 0;
+            currentName++;
+            if (currentName == names.length)
+                currentName = 0;
+            currentWords++;
+            if (currentWords == words.length)
+                currentWords = 0;
+            n.textContent = names[currentName];
+            w.textContent = words[currentWords];
+            document.images["picture"].src = people[currentImage];
+            return false;
+        })
+    </script>
+</body>
+
+</html>
